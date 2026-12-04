@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}CargoConnect — Direct, transparent logistics{% endblock %}
+{% block content %}
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow">Built for clear, accountable deliveries</p>
+                <h1>Move freight with a direct line to the team.</h1>
+                <p class="hero-lead">Request logistics services, follow operational progress, and communicate directly with CargoConnect from one place.</p>
+                <div class="hero-actions">
+                    {% if request.session.get("user_role") == "admin" %}
+                    <a class="button button-primary button-large" href="/admin">Open operations dashboard</a>
+                    <a class="button button-ghost button-large" href="/tracking">Track a shipment</a>
+                    {% elif request.session.get("user_id") %}
+                    <a class="button button-primary button-large" href="/consignments/request">Request a shipment</a>
+                    <a class="button button-ghost button-large" href="/dashboard">Your dashboard</a>
+                    {% else %}
+                    <a class="button button-primary button-large" href="/register">Request a shipment</a>
+                    <a class="button button-ghost button-large" href="/login">Customer login</a>
+                    {% endif %}
+                </div>
+            </div>
+            <form class="tracking-card" id="landing-tracking-form">
+                <label for="landing-tracking-number">Track a shipment</label>
+                <p>Enter the tracking reference provided by CargoConnect.</p>
+                <div class="tracking-form-row">
+                    <input id="landing-tracking-number" name="tracking_number" required minlength="4" placeholder="e.g. CC-24ABCD">
+                    <button class="button button-accent" type="submit">Track</button>
+                </div>
+                <p class="form-message" id="tracking-message" role="status"></p>
+            </form>
+        </div>
+    </section>
+    <section class="feature-section" id="how-it-works">
+        <div class="container">
+            <p class="eyebrow">How it works</p>
+            <h2>Clear communication at every step</h2>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="step">01</span>
+                    <h3>Submit a request</h3>
+                    <p>Share your origin, destination, goods and optional weight.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="step">02</span>
+                    <h3>Receive a reference</h3>
+                    <p>Get a unique tracking number for your shipment as soon as it is registered.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="step">03</span>
+                    <h3>Follow progress</h3>
+                    <p>View staff-recorded locations, notes and the complete shipment timeline.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

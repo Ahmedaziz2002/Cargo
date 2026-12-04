@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Customer dashboard — CargoConnect{% endblock %}
+{% block content %}
+<main class="dashboard-shell">
+    <section class="dashboard-heading">
+        <div>
+            <p class="eyebrow">Customer dashboard</p>
+            <h1>Good day, {{ user.full_name.split()[0] }}</h1>
+        </div>
+        <a class="button button-primary" href="/consignments/request">Request a shipment</a>
+    </section>
+
+    <section class="stats-grid" aria-label="Shipment summary">
+        <article class="stat-card">
+            <span>Total consignments</span>
+            <strong id="total-consignments">--</strong>
+        </article>
+        <article class="stat-card">
+            <span>Active shipments</span>
+            <strong id="active-consignments">--</strong>
+        </article>
+        <article class="stat-card">
+            <span>Delivered</span>
+            <strong id="delivered-consignments">--</strong>
+        </article>
+    </section>
+
+    <section class="dashboard-panel">
+        <div class="section-heading">
+            <h2>Your shipments</h2>
+        </div>
+        <div id="consignment-list" class="consignment-list" aria-live="polite">
+            <p>Loading consignments...</p>
+        </div>
+    </section>
+
+    <section class="dashboard-panel notification-panel">
+        <div class="section-heading"><h2>Notifications</h2></div>
+        <div id="notification-list" class="notification-list" aria-live="polite">
+            <p>Loading notifications...</p>
+        </div>
+    </section>
+
+    <section class="dashboard-panel support-promo">
+        <div>
+            <p class="eyebrow">Need help?</p>
+            <h2>Ask the support assistant or contact our team</h2>
+            <p>Get answers from your recorded shipment updates, or send an issue to CargoConnect staff.</p>
+        </div>
+        <a class="button button-primary" href="/support">Open customer support</a>
+    </section>
+</main>
+<script src="/static/js/customer.js"></script>
+{% endblock %}

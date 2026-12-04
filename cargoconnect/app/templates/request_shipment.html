@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Request shipment — CargoConnect{% endblock %}
+{% block content %}
+<main class="content-shell">
+    <section class="form-panel">
+        <a class="back-link" href="/dashboard">&larr; Back to dashboard</a>
+        <p class="eyebrow">New logistics request</p>
+        <h1>Tell us what you need to ship</h1>
+        <form id="shipment-request-form" class="stacked-form">
+            <div class="form-grid">
+                <div>
+                    <label for="origin">Origin</label>
+                    <input id="origin" name="origin" minlength="2" maxlength="255" placeholder="Mombasa" required>
+                </div>
+                <div>
+                    <label for="destination">Destination</label>
+                    <input id="destination" name="destination" minlength="2" maxlength="255" placeholder="Nairobi" required>
+                </div>
+            </div>
+            <label for="goods_description">Description of goods</label>
+            <textarea id="goods_description" name="goods_description" minlength="3" maxlength="5000" rows="5" placeholder="Describe the shipment" required></textarea>
+            <label for="weight">Weight in kilograms <span class="optional">(optional)</span></label>
+            <input id="weight" name="weight" type="number" min="0.01" max="100000" step="0.01" placeholder="500">
+            <p class="form-message error" id="request-error" role="alert"></p>
+            <button class="button button-primary" type="submit">Submit request</button>
+        </form>
+    </section>
+</main>
+<script src="/static/js/customer.js"></script>
+{% endblock %}

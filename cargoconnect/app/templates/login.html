@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Log in — CargoConnect{% endblock %}
+{% block content %}
+<main class="auth-shell">
+    <section class="auth-card">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Log in to CargoConnect</h1>
+        <p class="auth-lead">Manage shipment requests and follow recorded progress. CargoConnect staff can sign in here with their admin account; successful staff sign-in opens the operations dashboard.</p>
+        <form id="login-form" class="stacked-form">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <p class="form-message error" id="login-error" role="alert"></p>
+            <button class="button button-primary" type="submit">Log in</button>
+        </form>
+        <p class="auth-switch">New customer? <a href="/register">Create a customer account</a></p>
+        <p class="staff-login-note">Admin accounts are created by an authorized operator from the project command line, not through public registration.</p>
+    </section>
+</main>
+<script src="/static/js/auth.js"></script>
+{% endblock %}

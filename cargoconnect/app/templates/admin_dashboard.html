@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard — CargoConnect{% endblock %}
+{% block content %}
+<main class="dashboard-shell">
+    <section class="dashboard-heading">
+        <div>
+            <p class="eyebrow">Operations console</p>
+            <h1>Welcome, {{ user.full_name.split()[0] }}</h1>
+        </div>
+    </section>
+
+    <section class="stats-grid admin-stats" aria-label="Operations summary">
+        <article class="stat-card"><span>All consignments</span><strong id="admin-total">--</strong></article>
+        <article class="stat-card"><span>Pending requests</span><strong id="admin-pending">--</strong></article>
+        <article class="stat-card"><span>In transit</span><strong id="admin-transit">--</strong></article>
+        <article class="stat-card"><span>Delivered</span><strong id="admin-delivered">--</strong></article>
+        <article class="stat-card"><span>Delayed</span><strong id="admin-delayed">--</strong></article>
+    </section>
+
+    <section class="dashboard-panel admin-consignments-panel">
+        <div class="section-heading">
+            <div>
+                <h2>Consignments</h2>
+                <p class="panel-intro">Review requests and record staff-confirmed shipment progress.</p>
+            </div>
+            <button class="text-button" id="admin-refresh" type="button">Refresh</button>
+        </div>
+        <p id="admin-error" class="form-message error" role="alert"></p>
+        <div id="admin-consignment-list" class="admin-consignment-list" aria-live="polite">
+            <p>Loading consignments...</p>
+        </div>
+    </section>
+
+    <section class="dashboard-panel admin-consignments-panel" id="support-inbox">
+        <div class="section-heading">
+            <div>
+                <h2>Customer support inbox</h2>
+                <p class="panel-intro">Read customer issues and reply in the shipment conversation.</p>
+            </div>
+            <button class="text-button" id="admin-refresh-messages" type="button">Refresh inbox</button>
+        </div>
+        <div id="admin-message-list" class="admin-message-list" aria-live="polite">
+            <p>Loading support messages...</p>
+        </div>
+    </section>
+</main>
+<script src="/static/js/admin.js"></script>
+{% endblock %}

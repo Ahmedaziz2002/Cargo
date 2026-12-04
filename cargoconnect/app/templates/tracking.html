@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Track shipment — CargoConnect{% endblock %}
+{% block content %}
+<main class="content-shell">
+    <section class="tracking-search-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Shipment visibility</p>
+                <h1>Track a consignment</h1>
+            </div>
+        </div>
+        <form id="tracking-search-form" class="tracking-form-row large">
+            <label class="sr-only" for="tracking-number">Tracking reference</label>
+            <input id="tracking-number" value="{{ initial_tracking_number or '' }}" placeholder="Enter tracking reference" required>
+            <button class="button button-accent" type="submit">Track shipment</button>
+        </form>
+        <p class="form-message error" id="tracking-error" role="alert"></p>
+    </section>
+    <section id="tracking-result" class="tracking-result" hidden></section>
+</main>
+<script src="/static/js/tracking.js"></script>
+{% endblock %}

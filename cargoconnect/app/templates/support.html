@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Customer support — CargoConnect{% endblock %}
+{% block content %}
+<main class="content-shell" id="support-page" data-user-id="{{ user.id }}">
+    <section class="support-heading">
+        <a class="back-link" href="/dashboard">&larr; Back to dashboard</a>
+        <p class="eyebrow">Customer care</p>
+        <h1>How can we help?</h1>
+        <p class="auth-lead">The automated assistant answers using your shipment’s recorded updates. If staff need to help, your question is forwarded to the support inbox.</p>
+    </section>
+
+    <div class="support-layout">
+        <section class="support-panel assistant-panel">
+            <div class="section-heading">
+                <div>
+                    <h2>CargoConnect assistant</h2>
+                    <p class="panel-intro">Automated answers are based on recorded shipment data, not live GPS.</p>
+                </div>
+            </div>
+            <label for="support-consignment">Shipment (select the relevant one before contacting staff)</label>
+            <select id="support-consignment">
+                <option value="">Choose a shipment (optional for general chat)</option>
+            </select>
+            <div id="assistant-chat-log" class="assistant-chat-log" aria-live="polite">
+                <article class="chat-bubble assistant-bubble">
+                    <strong>Assistant</strong>
+                    <p>I can chat, explain shipment statuses, and look up recorded shipment progress. If you describe a problem or ask for a person, I’ll send it to staff. I’m automated and don’t track live GPS.</p>
+                </article>
+            </div>
+            <form id="support-question-form" class="support-compose">
+                <label class="sr-only" for="support-question">Your question</label>
+                <textarea id="support-question" maxlength="2000" rows="3" required placeholder="Type your question or describe your issue"></textarea>
+                <div class="support-actions">
+                    <button class="button button-ghost" type="submit" name="action" value="ask">Ask assistant</button>
+                    <button class="button button-primary" type="submit" name="action" value="send" id="send-support-message" disabled>Send to staff</button>
+                </div>
+            </form>
+            <p id="support-error" class="form-message error" role="alert"></p>
+        </section>
+
+        <section class="support-panel conversation-panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Staff conversation</h2>
+                    <p class="panel-intro">Your messages and staff replies for the selected shipment.</p>
+                </div>
+                <button class="text-button" id="refresh-customer-thread" type="button">Refresh</button>
+            </div>
+            <div id="customer-message-thread" class="customer-message-thread" aria-live="polite">
+                <p class="empty-state">Select a shipment to view its support conversation.</p>
+            </div>
+        </section>
+    </div>
+</main>
+<script src="/static/js/support.js"></script>
+{% endblock %}
